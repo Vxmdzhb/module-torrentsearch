@@ -4,7 +4,8 @@
        rem/em, no border-radius. The same two accents as the other search pages
        colour the RESULTS only: names blue, facts and sizes green. Results are
        laid out like BTDigg's: the name, the first files, then the facts. */
-    #torrent_search{--ts-border:currentColor;--ts-accent:#5b9bff;--ts-url:#54b054;--ts-file:#c9a227;background:transparent;color:inherit;}
+    /* Accent colours mixed with the site's text colour, so they stay readable on light and dark site themes alike. */
+    #torrent_search{--ts-border:currentColor;--ts-accent:color-mix(in srgb, #5b9bff 45%, currentColor);--ts-url:color-mix(in srgb, #54b054 45%, currentColor);--ts-file:color-mix(in srgb, #c9a227 45%, currentColor);background:transparent;color:inherit;}
     #torrent_search a{text-decoration:none;color:inherit;}
     #torrent_search a:hover{text-decoration:underline;}
     .search-header{border-bottom:1px solid var(--ts-border);margin-bottom:8px;padding-bottom:5px;}
@@ -33,7 +34,7 @@
     .torrent-info{border-collapse:collapse;margin:6px 0 10px;}
     /* The theme lays tables out with table-layout:fixed, so label and size
        columns get explicit widths. */
-    .torrent-info th{text-align:left;padding:2px 14px 2px 0;font-weight:normal;opacity:.8;width:9em;}
+    .torrent-info th{text-align:left;padding:2px 14px 2px 0;font-weight:normal;font-style:italic;width:9em;}
     .torrent-info td{padding:2px 0;color:var(--ts-url);word-break:break-all;}
     .detail-links{margin:8px 0 12px;}
     .file-table{border-collapse:collapse;width:100%;font-size:13px;}

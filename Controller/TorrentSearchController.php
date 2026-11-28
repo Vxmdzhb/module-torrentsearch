@@ -15,7 +15,7 @@ use AstrX\TorrentSearch\TorrentAge;
 use AstrX\TorrentSearch\TorrentHits;
 use AstrX\TorrentSearch\TorrentSearchClient;
 use AstrX\Kernel\AbstractController;
-use AstrX\News\NewsPermission;
+use AstrX\Page\PagePermission;
 
 /**
  * Torrent search — a no-JavaScript GET form that bridges to the standalone,
@@ -29,7 +29,7 @@ use AstrX\News\NewsPermission;
  * 'Controller'); its URL slug is WORDING_TORRENTSEARCH ('torrentsearch'). All
  * HTTP, JSON parsing and sanitisation happen in TorrentSearchClient; this
  * controller only translates, shapes the view model and gates access. Public:
- * gated by NEWS_VIEW (granted to guests), exactly like the internal search.
+ * gated by page.view (granted to guests), exactly like the internal search.
  *
  * Two views share the one page:
  *   * the results list (torrent names + size + file count + seen count +
@@ -60,9 +60,8 @@ final class TorrentSearchController extends AbstractController
     {
         $this->t->load('TorrentSearch');
 
-        if ($this->gate->cannot(NewsPermission::VIEW)) {
-            http_response_code(404);
-            exit;
+        if ($this->gate->cannot(PagePermission::VIEW)) {
+            return $this->notFound();
         }
 
         $slug       = $this->t->t('WORDING_TORRENTSEARCH');
